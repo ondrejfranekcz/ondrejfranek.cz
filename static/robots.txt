@@ -1,5 +1,6 @@
 # Search engines and AI assistants are welcome to read and cite this site.
 User-agent: *
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
 Allow: /
 
 User-agent: GPTBot
