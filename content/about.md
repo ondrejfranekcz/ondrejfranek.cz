@@ -1,7 +1,7 @@
 ---
 title: About
-description: Background of Ondřej Franek, from economics at VŠE and an exchange in San Francisco to ten years of software delivery and AI innovation at Etnetera.
-updated: 2026-11-14
+description: Background of Ondřej Franek, from economics at VŠE and an exchange in San Francisco to over ten years of software delivery and leading the AI tribe at Etnetera.
+updated: 2026-12-11
 ---
 # About
 
@@ -18,13 +18,13 @@ In October 2016 I joined [Etnetera](https://www.etnetera.cz/) as a project manag
 - **Team Leader, mobile development**, 2020–2022.
 - **Head of Delivery at Etnetera Flow**, 2022–2025. I was responsible for who works on what, for how long and for how much, and how sure we are about it.
 - **Partner, Solution Delivery for the Nordics**, 2025–2026. Instead of hiring a salesperson we'd have to teach everything, I learned sales myself, because I knew all of Etnetera's stories.
-- **AI Innovation Lead**, since October 2026.
+- **AI Innovation Lead**, since October 2026. Leading the AI tribe: a small team of senior people looking for new services AI makes possible, testing them with clients early and helping companies adopt AI safely.
 
 ## How I work
 
-I'm not the kind of manager who tells people what to do. I'd rather be surrounded by people who can decide for themselves, and make sure they have room to do it.
+I choose who I work with before what I work on, whether it's a team or a client project. I'm not the kind of manager who tells people what to do. I'd rather be surrounded by people who decide for themselves, and make sure they have room to do it.
 
-With clients, I like to challenge their assumptions (nicely) before we build anything. I care about open feedback and clear expectations, and I'd rather have an honest conversation early than a polite one that costs money later.
+With clients, I like to challenge their assumptions (nicely) before we build anything. I care about open feedback and clear expectations, and I'd rather have an honest conversation early than a polite one that costs money later. I also trust ideas more when someone names where they break, and I get suspicious when a pitch only sells the upside. And I like having some fun while we work.
 
 ## Books I recommend
 

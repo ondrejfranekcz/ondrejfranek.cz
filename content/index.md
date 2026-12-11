@@ -1,19 +1,18 @@
 ---
 title: Ondřej Franek
-description: Ondřej Franek leads AI innovation at Etnetera in Prague. After ten years of delivering software for banks and car makers, he helps companies put AI agents to work on their own data.
-updated: 2026-11-11
+description: After over ten years of delivering software, Ondřej Franek leads the AI tribe at Etnetera in Prague and helps companies adopt AI safely.
+updated: 2026-12-11
 ---
 # Ondřej Franek
 
-I help companies put AI agents to work on real processes, and I make sure someone still owns the result.
+I lead the AI tribe at [Etnetera](https://www.etnetera.cz/) in Prague. We're a small team of senior people looking for new services that AI makes possible, testing them with clients early and dropping the ones that don't work.
 
-I've spent ten years at [Etnetera](https://www.etnetera.cz/), a software company in Prague, delivering apps and platforms for clients from banks to car makers. I started as a project manager and Scrum Master. Later I ran delivery for Etnetera Flow, our mobile app company, and then worked on our expansion to Denmark and Sweden.
+I've been at Etnetera for over ten years. I started as a project manager and Scrum Master, then led delivery teams building custom mobile apps at Etnetera Flow, mostly for banks, carmakers, telcos and sports betting companies. Since 2025 I've also worked on our expansion to Denmark and Sweden.
 
-Since October 2026 I lead AI Innovation at Etnetera. That covers:
+Today I work on AI adoption. People want to use AI, but they're afraid of it, and so is their security team. So we start with the people:
 
-- AI ambassadors who coach teams to build their own automations
-- AI sprints with clients
-- [Etnetera Agentic](https://www.etnetera.cz/etnetera-agentic), our platform for running AI agents on company data
+- **AI ambassadors** who help a few people on the team learn to build with AI and find the work worth automating
+- **[Etnetera Agentic](https://www.etnetera.cz/en/etnetera-agentic)**, our platform for running AI agents on company data with sensitive data masked and a person approving the risky steps
 
 ## What I think about
 
@@ -30,4 +29,4 @@ Since October 2026 I lead AI Innovation at Etnetera. That covers:
 
 ## Get in touch
 
-The easiest way is [LinkedIn](https://www.linkedin.com/in/ofranek/). I live near Prague and work in English and Czech.
+If you're building an app or figuring out where AI fits in your business, and you want a partner who'll challenge your assumptions (nicely), message me on [LinkedIn](https://www.linkedin.com/in/ofranek/). I live near Prague and work in English and Czech.

@@ -5,7 +5,7 @@ noindex: true
 ---
 # Nice to meet you
 
-I'm Ondřej Franek. I lead AI innovation at Etnetera in Prague, where we help companies put AI agents to work on their own data.
+I'm Ondřej Franek. I lead the AI tribe at Etnetera in Prague, where we help companies adopt AI and run agents safely on their own data.
 
 - **[Connect with me on LinkedIn](https://www.linkedin.com/in/ofranek/)**
 - See [what I'm working on now](/now/)
