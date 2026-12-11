@@ -18,7 +18,7 @@ In October 2016 I joined [Etnetera](https://www.etnetera.cz/) as a project manag
 - **Team Leader, mobile development**, 2020–2022.
 - **Head of Delivery at Etnetera Flow**, 2022–2025. I was responsible for who works on what, for how long and for how much, and how sure we are about it.
 - **Partner, Solution Delivery for the Nordics**, 2025–2026. Instead of hiring a salesperson we'd have to teach everything, I learned sales myself, because I knew all of Etnetera's stories.
-- **AI Innovation Lead**, since October 2026. Leading the AI tribe: a small team of senior people looking for new services AI makes possible, testing them with clients early and helping companies adopt AI safely.
+- **AI Innovation Lead**, since December 2026. Leading the AI tribe: a small team of senior people looking for new services AI makes possible, testing them with clients early and helping companies adopt AI safely.
 
 ## How I work
 
