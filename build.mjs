@@ -142,6 +142,12 @@ function html(p) {
     : p.meta.updated
       ? `<p class="meta">Updated ${esc(p.meta.updated)}</p>`
       : "";
+  const footerLinks = [
+    !p.meta.noindex && `<a href="${p.md}">This page as Markdown</a>`,
+    `<a href="/llms.txt">llms.txt</a>`,
+    `<a href="${LINKEDIN}">LinkedIn</a>`,
+    `<a href="/legal/">Legal</a>`,
+  ].filter(Boolean).join(" · ");
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -151,8 +157,7 @@ function html(p) {
 <meta name="description" content="${esc(p.meta.description)}">
 <meta name="author" content="${NAME}">
 ${p.url === "/" ? '<meta name="google-site-verification" content="FQgikGDYLh5ZVMRzxKmxPx9nL3bY78EqqUmsQyQhtFU">\n' : ""}${p.meta.draft || p.meta.noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical" href="${SITE}${p.url}">
-<link rel="alternate" type="text/markdown" href="${p.md}" title="Markdown version">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+${p.meta.noindex ? "" : `<link rel="alternate" type="text/markdown" href="${p.md}" title="Markdown version">\n`}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="${ideas.includes(p) ? "article" : "profile"}">
 <meta property="og:title" content="${esc(p.meta.title)}">
 <meta property="og:description" content="${esc(p.meta.description)}">
@@ -169,7 +174,7 @@ ${dateLine}
 ${marked.parse(p.body)}
 </main>
 <footer>
-<p><a href="${p.md}">This page as Markdown</a> · <a href="/llms.txt">llms.txt</a> · <a href="${LINKEDIN}">LinkedIn</a></p>
+<p>${footerLinks}</p>
 </footer>
 </body>
 </html>
@@ -197,7 +202,7 @@ const write = (path, data) => {
 
 for (const p of pages) {
   write(join(p.url, "index.html"), html(p));
-  write(p.md, markdown(p));
+  if (!p.meta.noindex) write(p.md, markdown(p));
 }
 
 const notFound = { url: "/404/", md: "/index.md", meta: { title: "Not found", description: "This page doesn't exist.", noindex: true }, body: "# Not found\n\nThis page doesn't exist. Try the [home page](/)." };
