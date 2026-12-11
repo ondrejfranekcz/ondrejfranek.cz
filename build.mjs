@@ -150,7 +150,7 @@ function html(p) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(p.meta.description)}">
 <meta name="author" content="${NAME}">
-${p.meta.draft || p.meta.noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical" href="${SITE}${p.url}">
+${p.url === "/" ? '<meta name="google-site-verification" content="FQgikGDYLh5ZVMRzxKmxPx9nL3bY78EqqUmsQyQhtFU">\n' : ""}${p.meta.draft || p.meta.noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical" href="${SITE}${p.url}">
 <link rel="alternate" type="text/markdown" href="${p.md}" title="Markdown version">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="${ideas.includes(p) ? "article" : "profile"}">
