@@ -9,7 +9,7 @@ updated: 2026-12-11
 
 - **Techrekpodden**, podcast, Stockholm, November 2026. Guest of Carl-Johan Hamilton from Ants. We talked about hiring AI-first project managers, smaller teams with broader engineers, the end of hourly billing and AI agents on company data. In English. Episode coming soon.
 - **[Etnology #6: Co AI ví? A kdo ji pustil?](https://www.etneteragroup.cz/en/events/etnology-6-un-prepared-ai)**, Prague, 14 October 2026. Host. A conference on data readiness and shadow AI, and why most AI projects never reach production. In Czech.
-- **Marketing Meeting: Hravý marketing**, online, 24 September 2026. A talk on app ratings, reviews and App Store Optimization, streamed from Copenhagen. In Czech.
+- **[Marketing Meeting: Hravý marketing](https://www.tuesday.cz/akce/hravy-marketing-jak-na-mobilni-aplikace-a-gaming/)**, online, 24 September 2026. A talk on app ratings, reviews and App Store Optimization, streamed from Copenhagen. In Czech.
 - **[Building Modern Mobile Banking Apps](https://flow.etnetera.cz/events/webinar-building-modern-mobile-banking-apps)**, webinar, online, 29 April 2026. Host, with Pavel Stambrecht from Etnetera Flow and Boris Filcak from Wultra.
 - **[Synergy Hackathon at DGTL 2026](/ideas/synergy-hackathon-dgtl-2026/)**, hackathon, Amsterdam, 1–3 April 2026. 48-hour energy resilience hackathon at NDSM Wharf with Martin Bašta, Ondřej Zapletal and Andy Žáček from Etnetera Flow. We built and pitched a grid-modeling prototype and roadmap for Marineterrein.
 
