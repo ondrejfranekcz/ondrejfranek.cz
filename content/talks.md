@@ -1,7 +1,7 @@
 ---
 title: Talks and podcasts
 description: Talks, podcasts and events with Ondřej Franek on AI, software delivery, mobile apps and App Store Optimization.
-updated: 2026-11-14
+updated: 2026-12-11
 ---
 # Talks and podcasts
 
@@ -16,6 +16,14 @@ updated: 2026-11-14
 
 - **[Etnology #3: Superaplikace](https://www.etneteragroup.cz/en/events/etnology-3-superaplikace)**, Prague, 2 October 2025. Host. A conference on super apps in banking and mobility. In Czech.
 - **[How to Use AI to Improve Mobile App Ratings](https://flow.etnetera.cz/events/webinar-how-to-use-ai-to-improve-mobile-app-ratings)**, webinar, online, 16 April 2025. I presented the first part, together with Martin Hoch from Etnetera Activate.
+
+## 2024
+
+- **[Agile Prague Conference 2024](https://agileprague.com/presentations-2024.htm)**, Prague, 17 September 2024. Talk "Agile Contracts: How to Build Strong Customer-Supplier Relationships". A case study on how we negotiate and set up agile contracts at Etnetera Flow, and how we address common client concerns. In English. [Slides](https://docs.google.com/presentation/d/1Ocqp6gbh36JarTL8MqXJWzXhLTHXeo6umTrbxTZlBQk/edit?usp=sharing)
+
+## 2023
+
+- **[inAgile 2023](https://2023.inagile.cz/en/co-management-choose-who-will-participate-in-the-management-of-the-company/)**, Prague, 13 June 2023. Workshop "Co-management: choose who will participate in the management of the company", with Matěj Přenosil from Etnetera. A facilitated discussion on how to involve employees in company decisions while staying fast, and where the risks are.
 
 ## Community
 
