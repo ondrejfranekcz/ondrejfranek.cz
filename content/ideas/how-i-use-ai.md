@@ -2,6 +2,7 @@
 title: How I use AI in my own work
 description: The setup Ondřej Franek uses every day: meetings recorded with Plaud, work context in an Obsidian vault, Claude Code connected to Slack, Gmail, Google Calendar and Plaud, and a writing skill built from his own texts.
 date: 2026-12-05
+updated: 2026-12-11
 ---
 # How I use AI in my own work
 
@@ -21,7 +22,7 @@ I keep two vaults, one for work and one for my personal life, and they don't mix
 
 ## Writing
 
-I don't publish text that sounds like a chatbot. I built a writing skill from my own talks, calls, emails and Slack messages. It describes how I sound and lists the AI habits to cut, like a dash in every sentence or a moral at the end of every paragraph. This site was written with it.
+I don't publish text that sounds like a chatbot. I built a writing skill from my own talks, calls, emails and Slack messages to capture how I sound. I paired it with a plain-language guide by my wife, UX writer [Tereza Franková](https://terezafrankova.cz/). Her guide keeps the wording human and lists the AI habits to cut, like a dash in every sentence or a moral at the end of every paragraph. This site was written with it.
 
 ## At home
 

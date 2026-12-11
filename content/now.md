@@ -15,5 +15,5 @@ What I'm focused on at the moment. This is a [now page](https://nownownow.com/ab
 
 ## Outside work
 
-- Working a four-day week so my wife has room for her own career and we both have time with our two young sons.
+- Working a four-day week so my wife [Tereza Franková](https://terezafrankova.cz/) has room for her career and we both have time with our two young sons. She's a UX writer who helps teams write clear copy for apps and digital products.
 - Building a family house near Prague.
