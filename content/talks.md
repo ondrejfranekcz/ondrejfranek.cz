@@ -21,6 +21,7 @@ updated: 2026-12-11
 ## 2024
 
 - **[Agile Prague Conference 2024](https://agileprague.com/presentations-2024.htm)**, Prague, 17 September 2024. Talk "Agile Contracts: How to Build Strong Customer-Supplier Relationships". A case study on how we negotiate and set up agile contracts at Etnetera Flow, and how we address common client concerns. In English. [Slides](https://docs.google.com/presentation/d/1Ocqp6gbh36JarTL8MqXJWzXhLTHXeo6umTrbxTZlBQk/edit?usp=sharing)
+- **[Czech Software Day 2024](/ideas/czech-sw-day-wolfsburg-2024/)**, Wolfsburg, 14 August 2024. Four-minute management pitch and a 15-minute presentation of Etnetera to Volkswagen Group and CARIAD, with Martin Bašta from Etnetera.
 
 ## 2023
 
