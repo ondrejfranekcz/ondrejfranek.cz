@@ -1,12 +1,13 @@
 ---
 title: Talks and podcasts
 description: Talks, podcasts and events with Ondřej Franek on AI, software delivery, mobile apps and App Store Optimization.
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 # Talks and podcasts
 
 ## 2026
 
+- **[AI makes code faster. Your project needs more than that.](/ideas/ai-for-software-clients-2026/)**, private event, November 2026. A talk for the innovation team of a large Czech energy group on how AI changes software development for the clients who commission and buy it, opened by Tomáš Vokatý from Etnetera.
 - **Techrekpodden**, podcast, Stockholm, November 2026. Guest of Carl-Johan Hamilton from Ants. We talked about hiring AI-first project managers, smaller teams with broader engineers, the end of hourly billing and AI agents on company data. In English. Episode coming soon.
 - **[Etnology #6: Co AI ví? A kdo ji pustil?](https://www.etneteragroup.cz/en/events/etnology-6-un-prepared-ai)**, Prague, 14 October 2026. Host. A conference on data readiness and shadow AI, and why most AI projects never reach production. In Czech.
 - **[Marketing Meeting: Hravý marketing](https://www.tuesday.cz/akce/hravy-marketing-jak-na-mobilni-aplikace-a-gaming/)**, online, 24 September 2026. A talk on app ratings, reviews and App Store Optimization, streamed from Copenhagen. In Czech.
