@@ -42,6 +42,16 @@ p, li, blockquote { text-wrap: pretty; }
 p, ul, ol { margin: 0 0 1rem; }
 li { margin-bottom: 0.35rem; }
 a { color: var(--accent); text-underline-offset: 0.15em; }
+main a[href^="http"]:not([href^="https://ondrejfranek.cz"])::after {
+  content: "\2197";
+  content: "\2197" / "";
+  display: inline-block;
+  margin-left: 0.15em;
+  font-size: 0.78em;
+  font-weight: 400;
+  color: var(--muted);
+  text-decoration: none;
+}
 strong { font-weight: 600; }
 blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 3px solid var(--rule); color: var(--muted); }
 code { background: var(--code-bg); padding: 0.1em 0.3em; border-radius: 4px; font-size: 0.9em; }
