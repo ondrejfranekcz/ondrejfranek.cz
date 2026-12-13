@@ -1,79 +1,30 @@
 // Builds the site from content/*.md into dist/.
 // Every page is published twice: as HTML (/about/) and as plain Markdown (/about.md),
-// plus llms.txt, llms-full.txt, sitemap.xml and JSON-LD for search engines and agents.
+// plus llms.txt, llms-full.txt, feed.xml, sitemap.xml and JSON-LD for search engines and agents.
 // Usage: node build.mjs [--drafts]
 
-import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, cpSync, statSync } from "node:fs";
-import { join, dirname, relative } from "node:path";
+import { writeFileSync, mkdirSync, rmSync, cpSync } from "node:fs";
+import { join, dirname } from "node:path";
 import { marked } from "marked";
+import {
+  SITE,
+  NAME,
+  LINKEDIN,
+  OUT,
+  NAV,
+  PERSON,
+  loadPages,
+  isIdea,
+  isTalkNote,
+  isArticle,
+  byDateDesc,
+} from "./site.mjs";
 
-const SITE = "https://ondrejfranek.cz";
-const NAME = "Ondřej Franek";
-const LINKEDIN = "https://www.linkedin.com/in/ofranek/";
 const INCLUDE_DRAFTS = process.argv.includes("--drafts");
-const OUT = "dist";
-
-const PERSON = {
-  "@type": "Person",
-  "@id": `${SITE}/#person`,
-  name: NAME,
-  alternateName: ["Ondrej Franek", "Ondra Franek"],
-  url: `${SITE}/`,
-  jobTitle: "AI Innovation Lead",
-  worksFor: { "@type": "Organization", name: "Etnetera", url: "https://www.etnetera.cz/" },
-  alumniOf: { "@type": "CollegeOrUniversity", name: "Prague University of Economics and Business (VŠE)" },
-  homeLocation: { "@type": "Place", name: "Prague, Czech Republic" },
-  knowsAbout: [
-    "AI agents",
-    "AI automation",
-    "Software delivery",
-    "Project management",
-    "Mobile app development",
-    "App Store Optimization",
-    "Agile contracts",
-  ],
-  sameAs: [LINKEDIN],
-};
 
 // ---------- content loading ----------
 
-function walk(dir) {
-  return readdirSync(dir).flatMap((f) => {
-    const p = join(dir, f);
-    return statSync(p).isDirectory() ? walk(p) : p.endsWith(".md") ? [p] : [];
-  });
-}
-
-function parseFrontmatter(src) {
-  const m = src.match(/^---\n([\s\S]*?)\n---\n?/);
-  if (!m) return { meta: {}, body: src };
-  const meta = {};
-  for (const line of m[1].split("\n")) {
-    const i = line.indexOf(":");
-    if (i < 0) continue;
-    let v = line.slice(i + 1).trim();
-    if (v === "true") v = true;
-    else if (v === "false") v = false;
-    else v = v.replace(/^["']|["']$/g, "");
-    meta[line.slice(0, i).trim()] = v;
-  }
-  return { meta, body: src.slice(m[0].length) };
-}
-
-// content/index.md -> "/", content/about.md -> "/about/", content/ideas/index.md -> "/ideas/"
-function routeFor(file) {
-  const rel = relative("content", file).replace(/\.md$/, "");
-  if (rel === "index") return { url: "/", md: "/index.md" };
-  const slug = rel.replace(/\/index$/, "");
-  return { url: `/${slug}/`, md: `/${slug}.md` };
-}
-
-const pages = walk("content")
-  .map((file) => {
-    const { meta, body } = parseFrontmatter(readFileSync(file, "utf8"));
-    return { file, meta, body, ...routeFor(file) };
-  })
-  .filter((p) => INCLUDE_DRAFTS || !p.meta.draft);
+const pages = loadPages({ includeDrafts: INCLUDE_DRAFTS });
 
 // A production build refuses to publish unfinished text
 if (!INCLUDE_DRAFTS) {
@@ -85,9 +36,9 @@ if (!INCLUDE_DRAFTS) {
   }
 }
 
-const ideas = pages
-  .filter((p) => p.url.startsWith("/ideas/") && p.url !== "/ideas/")
-  .sort((a, b) => String(b.meta.date).localeCompare(String(a.meta.date)));
+const ideas = pages.filter(isIdea).sort(byDateDesc);
+const talkNotes = pages.filter(isTalkNote).sort(byDateDesc);
+const articles = [...ideas, ...talkNotes].sort(byDateDesc);
 
 // {{ideas}} in any page expands to the list of published ideas
 const ideasList = ideas
@@ -98,14 +49,7 @@ for (const p of pages) p.body = p.body.replaceAll("{{ideas}}", ideasList);
 // ---------- rendering ----------
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-
-const NAV = [
-  ["/", "Home"],
-  ["/about/", "About"],
-  ["/now/", "Now"],
-  ["/talks/", "Talks"],
-  ["/ideas/", "Ideas"],
-];
+const escXml = (s) => String(s ?? "").replace(/[&<>'"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&apos;", '"': "&quot;" })[c]);
 
 function jsonLd(p) {
   const graph = [PERSON];
@@ -114,7 +58,7 @@ function jsonLd(p) {
     graph.push({ "@type": "ProfilePage", url: `${SITE}/`, mainEntity: { "@id": PERSON["@id"] } });
   } else if (p.url === "/about/") {
     graph.push({ "@type": "ProfilePage", url: `${SITE}/about/`, mainEntity: { "@id": PERSON["@id"] }, dateModified: p.meta.updated });
-  } else if (ideas.includes(p)) {
+  } else if (isArticle(p)) {
     graph.push({
       "@type": "Article",
       headline: p.meta.title,
@@ -128,7 +72,7 @@ function jsonLd(p) {
   } else {
     graph.push({ "@type": "WebPage", url: `${SITE}${p.url}`, name: p.meta.title, description: p.meta.description, author: { "@id": PERSON["@id"] } });
   }
-  return JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
 }
 
 function html(p) {
@@ -142,8 +86,20 @@ function html(p) {
     : p.meta.updated
       ? `<p class="meta">Updated ${esc(p.meta.updated)}</p>`
       : "";
+  const ogType = p.url === "/" || p.url === "/about/"
+    ? "profile"
+    : isArticle(p)
+      ? "article"
+      : "website";
+  const articleMeta = isArticle(p)
+    ? [
+        p.meta.date && `<meta property="article:published_time" content="${esc(p.meta.date)}">`,
+        p.meta.updated && `<meta property="article:modified_time" content="${esc(p.meta.updated)}">`,
+      ].filter(Boolean).join("\n")
+    : "";
   const footerLinks = [
     !p.meta.noindex && `<a href="${p.md}">This page as Markdown</a>`,
+    `<a href="/feed.xml">Feed</a>`,
     `<a href="/llms.txt">llms.txt</a>`,
     `<a href="${LINKEDIN}">LinkedIn</a>`,
     `<a href="/legal/">Legal</a>`,
@@ -155,15 +111,20 @@ function html(p) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(p.meta.description)}">
-<meta name="author" content="${NAME}">
+<meta name="author" content="${esc(NAME)}">
 ${p.url === "/" ? '<meta name="google-site-verification" content="FQgikGDYLh5ZVMRzxKmxPx9nL3bY78EqqUmsQyQhtFU">\n' : ""}${p.meta.draft || p.meta.noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical" href="${SITE}${p.url}">
-${p.meta.noindex ? "" : `<link rel="alternate" type="text/markdown" href="${p.md}" title="Markdown version">\n`}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="${ideas.includes(p) ? "article" : "profile"}">
-<meta property="og:title" content="${esc(p.meta.title)}">
+${p.meta.noindex ? "" : `<link rel="alternate" type="text/markdown" href="${p.md}" title="Markdown version">\n<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="${esc(NAME)}">\n`}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="${ogType}">
+${articleMeta ? `${articleMeta}\n` : ""}<meta property="og:title" content="${esc(p.meta.title)}">
 <meta property="og:description" content="${esc(p.meta.description)}">
 <meta property="og:url" content="${SITE}${p.url}">
-<meta property="og:site_name" content="${NAME}">
-<meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="${esc(NAME)}">
+<meta property="og:image" content="${SITE}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(NAME)} (${SITE.replace("https://", "")})">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITE}/og.png">
 <script type="application/ld+json">${jsonLd(p)}</script>
 <link rel="stylesheet" href="/style.css">
 </head>
@@ -208,14 +169,22 @@ for (const p of pages) {
 const notFound = { url: "/404/", md: "/index.md", meta: { title: "Not found", description: "This page doesn't exist.", noindex: true }, body: "# Not found\n\nThis page doesn't exist. Try the [home page](/)." };
 write("404.html", html(notFound));
 
-// llms.txt (https://llmstxt.org)
 const home = pages.find((p) => p.url === "/");
-const core = pages.filter((p) => !ideas.includes(p) && p.url !== "/" && !p.meta.noindex);
+const navOrder = new Map(NAV.map(([href], i) => [href, i]));
+const core = pages
+  .filter((p) => !isArticle(p) && p.url !== "/" && !p.meta.noindex)
+  .sort((a, b) => (navOrder.get(a.url) ?? 999) - (navOrder.get(b.url) ?? 999) || a.url.localeCompare(b.url));
+const publishedIdeas = ideas.filter((p) => !p.meta.draft && !p.meta.noindex);
+const publishedTalkNotes = talkNotes.filter((p) => !p.meta.draft && !p.meta.noindex);
+const orderedPublic = [home, ...core, ...publishedIdeas, ...publishedTalkNotes]
+  .filter((p) => p && !p.meta.draft && !p.meta.noindex);
+
+// llms.txt (https://llmstxt.org)
 const llms = `# ${NAME}
 
 > ${home.meta.description}
 
-Every page on this site is also available as plain Markdown: add \`.md\` to the path (for example ${SITE}/about.md). Full text of the whole site: ${SITE}/llms-full.txt
+Every page on this site is also available as plain Markdown: add \`.md\` to the path (for example ${SITE}/about.md). Full text of the whole site: ${SITE}/llms-full.txt · Atom feed: ${SITE}/feed.xml
 
 ## Pages
 
@@ -224,7 +193,11 @@ ${core.map((p) => `- [${p.meta.title}](${SITE}${p.md}): ${p.meta.description}`).
 
 ## Ideas
 
-${ideas.filter((p) => !p.meta.draft).map((p) => `- [${p.meta.title}](${SITE}${p.md}): ${p.meta.description}`).join("\n") || "- (none yet)"}
+${publishedIdeas.map((p) => `- [${p.meta.title}](${SITE}${p.md}): ${p.meta.description}`).join("\n") || "- (none yet)"}
+
+## Talks and hackathons
+
+${publishedTalkNotes.map((p) => `- [${p.meta.title}](${SITE}${p.md}): ${p.meta.description}`).join("\n") || "- (none yet)"}
 
 ## Elsewhere
 
@@ -232,16 +205,49 @@ ${ideas.filter((p) => !p.meta.draft).map((p) => `- [${p.meta.title}](${SITE}${p.
 `;
 write("llms.txt", llms);
 
-const full = pages
-  .filter((p) => !p.meta.draft && !p.meta.noindex)
-  .map((p) => markdown(p))
-  .join("\n\n");
+const full = orderedPublic.map((p) => markdown(p)).join("\n\n");
 write("llms-full.txt", `# ${NAME}: full site text\n\n${full}`);
+
+const feedArticles = articles.filter((p) => !p.meta.draft && !p.meta.noindex && p.meta.date);
+const latestFeedDate = feedArticles
+  .map((p) => String(p.meta.updated || p.meta.date || ""))
+  .filter(Boolean)
+  .sort()
+  .at(-1) || String(home?.meta?.updated || "2026-01-01");
+
+const feed = `<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <id>${SITE}/</id>
+  <title>${escXml(NAME)}</title>
+  <subtitle>${escXml(home.meta.description)}</subtitle>
+  <link href="${SITE}/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="${SITE}/" rel="alternate" type="text/html"/>
+  <updated>${escXml(latestFeedDate)}T00:00:00Z</updated>
+  <author>
+    <name>${escXml(NAME)}</name>
+    <uri>${SITE}/</uri>
+  </author>
+${feedArticles
+  .map(
+    (p) => `  <entry>
+    <id>${SITE}${p.url}</id>
+    <title>${escXml(p.meta.title)}</title>
+    <link href="${SITE}${p.url}" rel="alternate" type="text/html"/>
+    <published>${escXml(p.meta.date)}T00:00:00Z</published>
+    <updated>${escXml(p.meta.updated || p.meta.date)}T00:00:00Z</updated>
+    <category term="${isTalkNote(p) ? "talks" : "ideas"}"/>
+    <summary>${escXml(p.meta.description)}</summary>
+    <content type="html">${escXml(marked.parse(p.body))}</content>
+  </entry>`
+  )
+  .join("\n")}
+</feed>
+`;
+write("feed.xml", feed);
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages
-  .filter((p) => !p.meta.draft && !p.meta.noindex)
+${orderedPublic
   .map((p) => `  <url><loc>${SITE}${p.url}</loc>${p.meta.updated || p.meta.date ? `<lastmod>${p.meta.updated || p.meta.date}</lastmod>` : ""}</url>`)
   .join("\n")}
 </urlset>

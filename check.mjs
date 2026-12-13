@@ -1,0 +1,260 @@
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+import {
+  SITE,
+  OUT,
+  ALLOWED_META_KEYS,
+  loadPages,
+  isArticle,
+} from "./site.mjs";
+
+const errors = [];
+const addError = (where, message) => errors.push(`${where}: ${message}`);
+
+function isValidIsoDate(val) {
+  if (typeof val !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(val)) return false;
+  const [y, m, d] = val.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+}
+
+function stripFencedCode(md) {
+  return md.replace(/```[\s\S]*?```/g, "");
+}
+
+function walkHtml(dir) {
+  return readdirSync(dir)
+    .sort()
+    .flatMap((f) => {
+      const p = join(dir, f);
+      return statSync(p).isDirectory() ? walkHtml(p) : f.endsWith(".html") ? [p] : [];
+    });
+}
+
+function targetExistsInDist(href) {
+  const clean = href.split("#")[0].split("?")[0];
+  if (!clean.startsWith("/") || clean.startsWith("//")) return true;
+  if (clean === "/") return existsSync(join(OUT, "index.html"));
+  const rel = clean.replace(/^\/+/, "");
+  const direct = join(OUT, rel);
+  if (existsSync(direct) && statSync(direct).isFile()) return true;
+  const asIndex = join(OUT, rel, "index.html");
+  if (existsSync(asIndex) && statSync(asIndex).isFile()) return true;
+  return false;
+}
+
+const PRIVACY_PATTERNS = [
+  /\/Users\/ondrej/i,
+  /Personal\/career/i,
+  /~\/Personal/i,
+  /~\/Documents\/Obsidian/i,
+  /Sille Hassert/i,
+  /TechBBQ 2027/i,
+  /\bBrella\b/i,
+  /open to work/i,
+  /looking for a new job/i,
+];
+
+const allPages = loadPages({ includeDrafts: true });
+const seenUrls = new Map();
+
+// 1. Frontmatter, routing, voice & privacy checks on content/
+for (const p of allPages) {
+  if (!p.hasFrontmatter) {
+    addError(p.file, "missing YAML frontmatter block");
+  }
+  if (typeof p.meta.title !== "string" || !p.meta.title.trim()) {
+    addError(p.file, "frontmatter missing non-empty string `title`");
+  }
+  if (typeof p.meta.description !== "string" || !p.meta.description.trim()) {
+    addError(p.file, "frontmatter missing non-empty string `description`");
+  }
+  for (const key of Object.keys(p.meta)) {
+    if (!ALLOWED_META_KEYS.has(key)) {
+      addError(p.file, `unknown frontmatter key \`${key}\``);
+    }
+  }
+  if (isArticle(p) && !isValidIsoDate(p.meta.date)) {
+    addError(p.file, `article missing valid YYYY-MM-DD \`date\` (got ${JSON.stringify(p.meta.date)})`);
+  } else if (p.meta.date !== undefined && !isValidIsoDate(p.meta.date)) {
+    addError(p.file, `invalid YYYY-MM-DD \`date\` (got ${JSON.stringify(p.meta.date)})`);
+  }
+  if (p.meta.updated !== undefined && !isValidIsoDate(p.meta.updated)) {
+    addError(p.file, `invalid YYYY-MM-DD \`updated\` (got ${JSON.stringify(p.meta.updated)})`);
+  }
+  if (seenUrls.has(p.url)) {
+    addError(p.file, `duplicate route ${p.url} (already claimed by ${seenUrls.get(p.url)})`);
+  } else {
+    seenUrls.set(p.url, p.file);
+  }
+  if (/fránek/i.test(readFileSync(p.file, "utf8"))) {
+    addError(p.file, "name spelling error: use Franek, not Fránek");
+  }
+
+  if (p.meta.draft) continue;
+
+  if (p.body.includes("[TODO")) {
+    addError(p.file, "unpublished page contains `[TODO`");
+  }
+
+  const prose = `${p.meta.title ?? ""}\n${p.meta.description ?? ""}\n${stripFencedCode(p.body)}`;
+
+  if (prose.includes("—")) {
+    addError(p.file, "contains em-dash (`—`)");
+  }
+  if (/(?<!\d)–|–(?!\d)/.test(prose)) {
+    addError(p.file, "contains non-numeric en-dash (`–`)");
+  }
+  for (const [idx, line] of prose.split(/\r?\n/).entries()) {
+    const withoutBullet = line.replace(/^\s*-\s+/, "");
+    if (/ - /.test(withoutBullet)) {
+      addError(p.file, `line ${idx + 1} contains spaced hyphen (\` - \`)`);
+    }
+  }
+  for (const re of PRIVACY_PATTERNS) {
+    const m = prose.match(re);
+    if (m) {
+      addError(p.file, `matches privacy blocklist pattern (${m[0]})`);
+    }
+  }
+}
+
+for (const codeFile of ["site.mjs", "build.mjs"]) {
+  if (/fránek/i.test(readFileSync(codeFile, "utf8"))) {
+    addError(codeFile, "name spelling error: use Franek, not Fránek");
+  }
+}
+
+// 2. Built output checks in dist/
+const requiredDistFiles = [
+  "sitemap.xml",
+  "feed.xml",
+  "llms.txt",
+  "llms-full.txt",
+  "robots.txt",
+  "CNAME",
+  "og.png",
+  "404.html",
+];
+for (const rel of requiredDistFiles) {
+  if (!existsSync(join(OUT, rel))) {
+    addError(join(OUT, rel), "required built file missing");
+  }
+}
+
+const ogPath = join(OUT, "og.png");
+if (existsSync(ogPath)) {
+  const buf = readFileSync(ogPath);
+  const pngSig = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  if (buf.length < 8 || !buf.subarray(0, 8).equals(pngSig)) {
+    addError(ogPath, "invalid PNG magic bytes");
+  }
+}
+
+const xmlChecks = [
+  ["sitemap.xml", "</urlset>"],
+  ["feed.xml", "</feed>"],
+];
+for (const [rel, closingTag] of xmlChecks) {
+  const full = join(OUT, rel);
+  if (!existsSync(full)) continue;
+  const xml = readFileSync(full, "utf8");
+  if (!xml.startsWith("<?xml")) {
+    addError(full, "missing <?xml declaration");
+  }
+  if (!xml.includes(closingTag)) {
+    addError(full, `missing closing root tag ${closingTag}`);
+  }
+  if (/&(?!(amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)/.test(xml)) {
+    addError(full, "contains unescaped ampersand");
+  }
+}
+
+const excludedPages = allPages.filter((p) => p.meta.draft || p.meta.noindex);
+for (const indexFile of ["sitemap.xml", "feed.xml", "llms.txt"]) {
+  const full = join(OUT, indexFile);
+  if (!existsSync(full)) continue;
+  const text = readFileSync(full, "utf8");
+  for (const p of excludedPages) {
+    if (text.includes(`${SITE}${p.url}`) || text.includes(`${SITE}${p.md}`)) {
+      addError(full, `leaks excluded (${p.meta.draft ? "draft" : "noindex"}) URL ${p.url}`);
+    }
+  }
+}
+
+const publishedPages = allPages.filter((p) => !p.meta.draft);
+const publicPages = publishedPages.filter((p) => !p.meta.noindex);
+
+for (const p of publicPages) {
+  const htmlFile = join(OUT, p.url, "index.html");
+  const mdFile = join(OUT, p.md);
+  if (!existsSync(mdFile)) {
+    addError(mdFile, "missing Markdown twin for public page");
+  }
+  if (!existsSync(htmlFile)) {
+    addError(htmlFile, "missing built HTML file for public page");
+    continue;
+  }
+  const htmlSrc = readFileSync(htmlFile, "utf8");
+  const h1Count = (htmlSrc.match(/<h1(?:\s|>)/gi) || []).length;
+  if (h1Count !== 1) {
+    addError(htmlFile, `expected 1 <h1>, found ${h1Count}`);
+  }
+  const expectedCanonical = `<link rel="canonical" href="${SITE}${p.url}">`;
+  if (!htmlSrc.includes(expectedCanonical)) {
+    addError(htmlFile, `missing canonical link ${expectedCanonical}`);
+  }
+  if (htmlSrc.includes("http://localhost")) {
+    addError(htmlFile, "contains http://localhost");
+  }
+  if (!htmlSrc.includes(`<meta property="og:image" content="${SITE}/og.png">`)) {
+    addError(htmlFile, "missing og:image meta tag");
+  }
+  const ldMatches = [...htmlSrc.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+  if (!ldMatches.length) {
+    addError(htmlFile, "missing JSON-LD script block");
+  }
+  for (const [, rawJson] of ldMatches) {
+    try {
+      JSON.parse(rawJson);
+    } catch (err) {
+      addError(htmlFile, `invalid JSON-LD: ${err.message}`);
+    }
+  }
+}
+
+// 3. Internal link checks across published markdown and built HTML
+for (const p of publishedPages) {
+  const body = stripFencedCode(p.body);
+  for (const m of body.matchAll(/\]\((\/[^)\s]+)/g)) {
+    const href = m[1];
+    if (!targetExistsInDist(href)) {
+      addError(p.file, `broken internal markdown link ${href}`);
+    }
+  }
+}
+
+if (existsSync(OUT)) {
+  for (const htmlFile of walkHtml(OUT)) {
+    const htmlSrc = readFileSync(htmlFile, "utf8");
+    for (const m of htmlSrc.matchAll(/href="([^"]+)"/g)) {
+      const href = m[1];
+      if (!href.startsWith("/") || href.startsWith("//")) continue;
+      if (!targetExistsInDist(href)) {
+        addError(htmlFile, `broken internal href ${href}`);
+      }
+    }
+  }
+}
+
+if (errors.length) {
+  console.error(`Site check failed (${errors.length} error${errors.length === 1 ? "" : "s"}):`);
+  for (const err of errors) {
+    console.error(`- ${err}`);
+  }
+  process.exit(1);
+}
+
+console.log(
+  `Checks passed: ${allPages.length} content files (${publishedPages.length} published, ${allPages.length - publishedPages.length} drafts), ${publicPages.length} public pages verified.`
+);
