@@ -1,19 +1,20 @@
 ---
 title: Now
 description: What Ondřej Franek is focused on right now, at work and outside it.
-updated: 2026-12-11
+updated: 2026-12-14
 ---
 # Now
 
-What I'm focused on at the moment. This is a [now page](https://nownownow.com/about), and I update it every month or two.
+What I'm focused on in December 2026. This is a [now page](https://nownownow.com/about), and I update it every month or two.
 
 ## Work
 
-- Building the AI tribe at Etnetera: testing new AI services with clients early and dropping the ones that don't work. One of our main focuses is an AI ambassador service where we help people learn to build with AI and spot the work worth automating.
-- Helping companies adopt [Etnetera Agentic](https://www.etnetera.cz/en/etnetera-agentic), our platform for running AI agents on company data with sensitive data masked and a person approving the risky steps.
-- Back from Stockholm, where I recorded my first podcast: an episode of Techrekpodden with Carl-Johan Hamilton. It'll be out soon.
+- Setting up our 7-person AI incubation tribe at Etnetera: running early demos, pilots and AI sprints with clients, and dropping the services that don't stick.
+- Shaping our AI ambassador programme, where we coach people inside client teams to build with AI themselves and see where the limits are.
+- Testing early pilots of [Etnetera Agentic](https://www.etnetera.cz/en/etnetera-agentic), our platform for running AI agents on company data with sensitive fields masked and a person approving the risky steps.
+- Waiting for my first podcast episode to come out: a conversation with Carl-Johan Hamilton on Techrekpodden, recorded in Stockholm in November.
 
 ## Outside work
 
-- Working a four-day week so my wife [Tereza Franková](https://terezafrankova.cz/) has room for her career and we both have time with our two young sons. She's a UX writer who helps teams write clear copy for apps and digital products.
-- Building a family house near Prague.
+- Pairing my own AI writing workflow with the plain-language principles from my wife [Tereza Franková](https://terezafrankova.cz/), a UX writer who helps teams write clear copy for apps and digital products.
+- Tinkering with my Home Assistant setup and seeing how far Claude Code can clean up almost 50 automations without breaking the heating.

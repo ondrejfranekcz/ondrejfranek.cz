@@ -1,7 +1,7 @@
 ---
 title: About
 description: Background of Ondřej Franek, from economics at VŠE and an exchange in San Francisco to over ten years of software delivery and leading the AI tribe at Etnetera.
-updated: 2026-12-11
+updated: 2026-12-14
 ---
 # About
 
@@ -13,12 +13,12 @@ I studied economics and management at the Prague University of Economics and Bus
 
 In October 2016 I joined [Etnetera](https://www.etnetera.cz/) as a project manager on mobile apps. Since then I've been:
 
-- **Project manager and Scrum Master**, 2016–2019. Apps for clients like O2, E.ON Distribuce and Veolia, and agile coaching on Fortuna's international product.
-- **Scrum Master at Škoda Auto**, 2019–2020. One mobile team of several dozen people, working in Large-Scale Scrum (LeSS).
-- **Team Leader, mobile development**, 2020–2022.
-- **Head of Delivery at Etnetera Flow**, 2022–2025. I was responsible for who works on what, for how long and for how much, and how sure we are about it.
-- **Partner, Solution Delivery for the Nordics**, 2025–2026. Instead of hiring a salesperson we'd have to teach everything, I learned sales myself, because I knew all of Etnetera's stories.
-- **AI Innovation Lead**, since December 2026. Leading the AI tribe: a small team of senior people looking for new services AI makes possible, testing them with clients early and helping companies adopt AI safely.
+- **Project manager and Scrum Master**, 2016–2020. I managed mobile app projects for clients like O2, E.ON Distribuce and Veolia, and worked as Scrum Master on Fortuna's international app (over 200,000 monthly active users at the time). On E.ON's fixed-price fault reporting app, we still worked in user stories and put a testable build in the client's hands months early.
+- **Scrum Master on MyŠkoda**, 2019–2021. I was a Scrum Master in one of Etnetera's teams inside Škoda Auto's Large-Scale Scrum (LeSS) programme, which peaked at around eight Scrum teams and 100 people.
+- **Team Leader, mobile development**, 2020–2022. Chosen by senior colleagues through a peer selection process. I handled people development, hiring, pricing and allocation across our mobile accounts.
+- **Head of Delivery at Etnetera Flow**, 2022–2025. I ran capacity allocation, financial forecasting and presales across the delivery organisation for clients in banking, automotive, retail and sports betting.
+- **Partner, Solution Delivery for the Nordics**, 2025–2026. Instead of hiring a salesperson we'd have to teach everything, I learned sales myself because I knew Etnetera's stories. I helped open Denmark and Sweden and landed our first Danish project. I also led presales on Etnetera's largest-ever enterprise tender, where we made the shortlist.
+- **AI Innovation Lead**, since December 2026. Leading our 7-person AI incubation tribe: testing new AI services with clients early and helping companies adopt AI agents safely.
 
 ## How I work
 

@@ -1,7 +1,7 @@
 ---
 title: Talks and podcasts
-description: Talks, podcasts and events with Ondřej Franek on AI, software delivery, mobile apps and App Store Optimization.
-updated: 2026-12-12
+description: Talks, podcasts and events with Ondřej Franek on AI adoption, software delivery, agile contracts and mobile products.
+updated: 2026-12-14
 ---
 # Talks and podcasts
 
@@ -21,8 +21,7 @@ updated: 2026-12-12
 
 ## 2024
 
-- **[Agile Prague Conference 2024](https://agileprague.com/presentations-2024.htm)**, Prague, 17 September 2024. Talk "Agile Contracts: How to Build Strong Customer-Supplier Relationships". A case study on how we negotiate and set up agile contracts at Etnetera Flow, and how we address common client concerns. In English. [Slides](https://docs.google.com/presentation/d/1Ocqp6gbh36JarTL8MqXJWzXhLTHXeo6umTrbxTZlBQk/edit?usp=sharing)
-- **[Czech Software Day 2024](/talks/czech-sw-day-wolfsburg-2024/)**, Wolfsburg, 14 August 2024. Four-minute management pitch and a 15-minute presentation of Etnetera to Volkswagen Group and CARIAD, with Martin Bašta from Etnetera.
+- **[Agile Prague Conference 2024: Agile Contracts](/talks/agile-contracts-2024/)**, Prague, 17 September 2024. Case study on moving ČSOB's DoKapsy app from fixed-scope contracts to an agile partnership with shared metrics and a client Product Owner in the team. In English. [Event page](https://agileprague.com/presentations-2024.htm) · [Slides](https://docs.google.com/presentation/d/1Ocqp6gbh36JarTL8MqXJWzXhLTHXeo6umTrbxTZlBQk/edit?usp=sharing)
 
 ## 2023
 
@@ -31,7 +30,7 @@ updated: 2026-12-12
 
 ## 2020
 
-- **[In-car infotainment hackathon](/talks/infotainment-hackathon-2020/)**, hackathon, July 2020. Scrum Master of an Etnetera team of eleven building a working in-car infotainment prototype in one day for a car manufacturer's supplier selection.
+- **In-car infotainment hackathon**, July 2020. Scrum Master for an Etnetera team of eleven building a working in-car infotainment prototype in one day during a carmaker's supplier selection.
 
 ## Community
 

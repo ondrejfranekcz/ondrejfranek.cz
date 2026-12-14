@@ -1,24 +1,21 @@
 ---
 title: Ondřej Franek
-description: After over ten years of delivering software, Ondřej Franek leads the AI tribe at Etnetera in Prague and helps companies adopt AI safely.
-updated: 2026-12-11
+description: Ondřej Franek helps enterprises adopt AI and deliver complex software. Over ten years in software delivery, now AI Innovation Lead at Etnetera in Prague.
+updated: 2026-12-14
 ---
 # Ondřej Franek
 
-I lead the AI tribe at [Etnetera](https://www.etnetera.cz/) in Prague. We're a small team of senior people looking for new services that AI makes possible, testing them with clients early and dropping the ones that don't work.
+I help companies adopt AI and get complex software into everyday use. Today I'm AI Innovation Lead at [Etnetera](https://www.etnetera.cz/) in Prague, where I lead our 7-person AI tribe.
 
-I've been at Etnetera for over ten years. I started as a project manager and Scrum Master, then led delivery teams building custom mobile apps at Etnetera Flow, mostly for banks, carmakers, telcos and sports betting companies. Since 2025 I've also worked on our expansion to Denmark and Sweden.
+Before moving into AI, I spent ten years on software delivery at Etnetera. I started as a project manager and Scrum Master on mobile apps, then led delivery across banking, automotive, telecom and sports betting accounts at Etnetera Flow. In 2025 and 2026 I worked on our expansion into Denmark and Sweden, opening new client relationships from scratch.
 
-Today I work on AI adoption. People want to use AI, but they're afraid of it, and so is their security team. So we start with the people:
-
-- **AI ambassadors** who help a few people on the team learn to build with AI and find the work worth automating
-- **[Etnetera Agentic](https://www.etnetera.cz/en/etnetera-agentic)**, our platform for running AI agents on company data with sensitive data masked and a person approving the risky steps
+Most companies I talk to want to use AI, but their teams are unsure where to start and their security people have good reasons to hold back. Getting a model to answer a prompt is the easy part, while getting people to trust the workflow and keeping company data safe takes real work.
 
 ## What I think about
 
-- How AI changes the way software gets built and sold
-- What a project manager does when agents write much of the code
-- Pricing and contracts when hours stop meaning much
+- How enterprises move AI from early experiments into safe daily work
+- How AI changes the way software gets scoped, priced and delivered
+- How to keep enterprise software projects moving after launch
 
 ## Start here
 
@@ -29,4 +26,4 @@ Today I work on AI adoption. People want to use AI, but they're afraid of it, an
 
 ## Get in touch
 
-If you're building an app or figuring out where AI fits in your business, and you want a partner who'll challenge your assumptions (nicely), message me on [LinkedIn](https://www.linkedin.com/in/ofranek/). I live near Prague and work in English and Czech.
+If you're figuring out how to get AI or complex software adopted in your company, and you want someone who'll challenge your assumptions (nicely), message me on [LinkedIn](https://www.linkedin.com/in/ofranek/). I live near Prague and work in English and Czech.

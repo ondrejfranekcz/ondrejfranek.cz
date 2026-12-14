@@ -2,6 +2,7 @@
 title: My NFC party trick for conference networking
 description: How I put a personalised NFC sticker on someone's conference badge so tapping a phone opens their LinkedIn profile, and why I keep doing it.
 date: 2026-12-10
+updated: 2026-12-14
 ---
 # My NFC party trick for conference networking
 
@@ -13,7 +14,7 @@ Organizers rarely give people a simple way to do this. So both of you open the L
 
 ## What I do instead
 
-I carry a strip of blank NFC stickers. The first one is mine, and it sits on my conference badge. When I meet someone, I ask them to unlock their phone and tap it on my badge. Their phone opens my Linktree or my LinkedIn, depending on what I've written to the sticker.
+I carry a strip of blank NFC stickers. The first one is mine, and it sits on my conference badge. When I meet someone, I ask them to unlock their phone and tap it on my badge. Their phone opens [ondrejfranek.cz/hi](/hi/), a short landing page I made for events.
 
 People usually find that cool, and that's where the actual trick starts. I ask if they'd like a sticker like that on their own badge. Most say yes. Then:
 
@@ -32,4 +33,4 @@ I brought 50 stickers to TechBBQ in August 2026. It went well enough that I did 
 
 ## What I'm still working on
 
-Writing each sticker on the spot is slow, and it takes time away from the conversation. For the next event, I want to prepare stickers in advance for the people we plan to meet. I also want to work out what my own sticker should open, because the right link depends on why I'm at that event.
+Writing each sticker on the spot is slow, and it takes time away from the conversation. For the next event, I want to prepare stickers in advance for the people we plan to meet. My own sticker now points to [ondrejfranek.cz/hi](/hi/), so people get my LinkedIn and a few links without me changing the tag before every conference.
