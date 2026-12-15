@@ -57,6 +57,27 @@ blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 3px solid var(--
 code { background: var(--code-bg); padding: 0.1em 0.3em; border-radius: 4px; font-size: 0.9em; }
 hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
 .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.5rem; }
+.profile-head {
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+  margin-bottom: 1.5rem;
+}
+.profile-head picture { flex-shrink: 0; line-height: 0; }
+.avatar {
+  display: block;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+}
+.profile-head .meta { margin-bottom: 0.15rem; }
+.profile-head h1 { margin: 0; }
+@media (max-width: 30rem) {
+  .profile-head { gap: 0.9rem; }
+  .avatar { width: 68px; height: 68px; }
+}
 
 footer { border-top: 1px solid var(--rule); padding-top: 1rem; padding-bottom: 2rem; color: var(--muted); font-size: 0.85rem; }
 footer a { color: var(--muted); }

@@ -12,6 +12,8 @@ import {
   LINKEDIN,
   OUT,
   NAV,
+  AVATAR,
+  AVATAR_PAGES,
   PERSON,
   loadPages,
   isIdea,
@@ -104,6 +106,15 @@ function html(p) {
     `<a href="${LINKEDIN}">LinkedIn</a>`,
     `<a href="/legal/">Legal</a>`,
   ].filter(Boolean).join(" · ");
+  const bodyHtml = marked.parse(p.body);
+  let mainHtml = `${dateLine}\n${bodyHtml}`;
+  if (AVATAR_PAGES.has(p.url)) {
+    const avatarHtml = `<picture>${AVATAR.avif ? `<source type="image/avif" srcset="${AVATAR.avif}">` : ""}<source type="image/webp" srcset="${AVATAR.webp}"><img class="avatar" src="${AVATAR.jpg}" alt="Portrait of ${esc(NAME)}" width="80" height="80" fetchpriority="high"></picture>`;
+    const h1Match = bodyHtml.match(/^\s*(<h1(?:\s[^>]*)?>[\s\S]*?<\/h1>)\s*/i);
+    mainHtml = h1Match
+      ? `<div class="profile-head">\n${avatarHtml}\n<div>${dateLine}${h1Match[1]}</div>\n</div>\n${bodyHtml.slice(h1Match[0].length)}`
+      : `${dateLine}\n${avatarHtml}\n${bodyHtml}`;
+  }
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -131,8 +142,7 @@ ${articleMeta ? `${articleMeta}\n` : ""}<meta property="og:title" content="${esc
 <body>
 <header><nav>${nav}</nav></header>
 <main>
-${dateLine}
-${marked.parse(p.body)}
+${mainHtml}
 </main>
 <footer>
 <p>${footerLinks}</p>

@@ -3,6 +3,9 @@ import { join } from "node:path";
 import {
   SITE,
   OUT,
+  AVATAR,
+  AVATAR_PAGES,
+  PERSON,
   ALLOWED_META_KEYS,
   loadPages,
   isArticle,
@@ -126,6 +129,7 @@ for (const codeFile of ["site.mjs", "build.mjs"]) {
 }
 
 // 2. Built output checks in dist/
+const avatarFiles = Object.values(AVATAR).map((p) => p.replace(/^\/+/, ""));
 const requiredDistFiles = [
   "sitemap.xml",
   "feed.xml",
@@ -134,6 +138,7 @@ const requiredDistFiles = [
   "robots.txt",
   "CNAME",
   "og.png",
+  ...avatarFiles,
   "404.html",
 ];
 for (const rel of requiredDistFiles) {
@@ -148,6 +153,40 @@ if (existsSync(ogPath)) {
   const pngSig = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
   if (buf.length < 8 || !buf.subarray(0, 8).equals(pngSig)) {
     addError(ogPath, "invalid PNG magic bytes");
+  }
+}
+
+const jpgPath = join(OUT, AVATAR.jpg.replace(/^\/+/, ""));
+if (existsSync(jpgPath)) {
+  const buf = readFileSync(jpgPath);
+  if (buf.length < 3 || buf[0] !== 0xff || buf[1] !== 0xd8 || buf[2] !== 0xff) {
+    addError(jpgPath, "invalid JPEG magic bytes");
+  }
+}
+
+const webpPath = join(OUT, AVATAR.webp.replace(/^\/+/, ""));
+if (existsSync(webpPath)) {
+  const buf = readFileSync(webpPath);
+  if (
+    buf.length < 12 ||
+    buf.subarray(0, 4).toString("ascii") !== "RIFF" ||
+    buf.subarray(8, 12).toString("ascii") !== "WEBP"
+  ) {
+    addError(webpPath, "invalid WebP magic bytes");
+  }
+}
+
+if (AVATAR.avif) {
+  const avifPath = join(OUT, AVATAR.avif.replace(/^\/+/, ""));
+  if (existsSync(avifPath)) {
+    const buf = readFileSync(avifPath);
+    if (
+      buf.length < 16 ||
+      buf.subarray(4, 8).toString("ascii") !== "ftyp" ||
+      !/avi[fs]/.test(buf.subarray(8, 32).toString("ascii"))
+    ) {
+      addError(avifPath, "invalid AVIF header");
+    }
   }
 }
 
@@ -216,10 +255,44 @@ for (const p of publicPages) {
   }
   for (const [, rawJson] of ldMatches) {
     try {
-      JSON.parse(rawJson);
+      const parsed = JSON.parse(rawJson);
+      if (p.url === "/") {
+        const person = parsed["@graph"]?.find((n) => n["@id"] === PERSON["@id"]);
+        if (!person || person.image !== PERSON.image) {
+          addError(htmlFile, `JSON-LD Person missing expected image ${PERSON.image}`);
+        }
+      }
     } catch (err) {
       addError(htmlFile, `invalid JSON-LD: ${err.message}`);
     }
+  }
+}
+
+for (const p of publishedPages) {
+  const htmlFile = join(OUT, p.url, "index.html");
+  if (!existsSync(htmlFile)) continue;
+  const htmlSrc = readFileSync(htmlFile, "utf8");
+  const hasAvatar = htmlSrc.includes('class="avatar"');
+  if (AVATAR_PAGES.has(p.url)) {
+    if (!hasAvatar) {
+      addError(htmlFile, 'expected portrait image with class="avatar"');
+    }
+    if (!htmlSrc.includes(`src="${AVATAR.jpg}"`)) {
+      addError(htmlFile, `missing avatar fallback src="${AVATAR.jpg}"`);
+    }
+    const h1Count = (htmlSrc.match(/<h1(?:\s|>)/gi) || []).length;
+    if (h1Count !== 1) {
+      addError(htmlFile, `expected 1 <h1>, found ${h1Count}`);
+    }
+  } else if (hasAvatar) {
+    addError(htmlFile, "unexpected portrait image outside AVATAR_PAGES");
+  }
+}
+
+for (const textRel of ["index.md", "llms-full.txt"]) {
+  const full = join(OUT, textRel);
+  if (existsSync(full) && readFileSync(full, "utf8").includes("ondrej-franek.")) {
+    addError(full, "Markdown/text output must not embed portrait asset");
   }
 }
 
@@ -237,11 +310,20 @@ for (const p of publishedPages) {
 if (existsSync(OUT)) {
   for (const htmlFile of walkHtml(OUT)) {
     const htmlSrc = readFileSync(htmlFile, "utf8");
-    for (const m of htmlSrc.matchAll(/href="([^"]+)"/g)) {
-      const href = m[1];
-      if (!href.startsWith("/") || href.startsWith("//")) continue;
-      if (!targetExistsInDist(href)) {
-        addError(htmlFile, `broken internal href ${href}`);
+    for (const m of htmlSrc.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      const ref = m[1];
+      if (!ref.startsWith("/") || ref.startsWith("//")) continue;
+      if (!targetExistsInDist(ref)) {
+        addError(htmlFile, `broken internal asset or link ${ref}`);
+      }
+    }
+    for (const m of htmlSrc.matchAll(/srcset="([^"]+)"/g)) {
+      for (const candidate of m[1].split(",")) {
+        const url = candidate.trim().split(/\s+/)[0];
+        if (!url || !url.startsWith("/") || url.startsWith("//")) continue;
+        if (!targetExistsInDist(url)) {
+          addError(htmlFile, `broken internal srcset target ${url}`);
+        }
       }
     }
   }

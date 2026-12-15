@@ -14,6 +14,13 @@ export const NAV = [
   ["/ideas/", "Ideas"],
 ];
 
+export const AVATAR = {
+  avif: "/ondrej-franek.avif",
+  webp: "/ondrej-franek.webp",
+  jpg: "/ondrej-franek.jpg",
+};
+export const AVATAR_PAGES = new Set(["/", "/hi/"]);
+
 export const ALLOWED_META_KEYS = new Set([
   "title",
   "description",
@@ -30,6 +37,7 @@ export const PERSON = {
   name: NAME,
   alternateName: ["Ondrej Franek", "Ondra Franek"],
   url: `${SITE}/`,
+  image: `${SITE}${AVATAR.jpg}`,
   jobTitle: "AI Innovation Lead",
   worksFor: { "@type": "Organization", name: "Etnetera", url: "https://www.etnetera.cz/" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Prague University of Economics and Business (VŠE)" },
