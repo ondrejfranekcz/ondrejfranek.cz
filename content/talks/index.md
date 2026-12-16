@@ -1,14 +1,14 @@
 ---
 title: Talks and podcasts
 description: Talks, podcasts and events with Ondřej Franek on AI adoption, software delivery, agile contracts and mobile products.
-updated: 2026-12-14
+updated: 2026-12-16
 ---
 # Talks and podcasts
 
 ## 2026
 
+- **[Techrekpodden #331: When writing code is no longer enough](/talks/techrekpodden-331/)**, podcast, 16 December 2026 (recorded in Stockholm, November 2026). Guest of Carl-Johan Hamilton from [Ants](https://ants.se/). We talked about hiring AI-first project managers, smaller teams with broader engineers, hourly billing and AI agents on company data. In English. [Spotify](https://open.spotify.com/episode/2Pr6AiCL7pqp5y6bNZF1Q0) · [Ants](https://ants.se/kunskapsbanken/nar-det-inte-langre-racker-att-skriva-kod/) · [Techrekpodden](https://techrekpodden.libsyn.com/331-when-writing-code-is-no-longer-enough)
 - **[AI makes code faster. Your project needs more than that.](/talks/ai-for-software-clients-2026/)**, private event, November 2026. A talk for the innovation team of a large Czech energy group on how AI changes software development for the clients who commission and buy it, opened by Tomáš Vokatý from Etnetera.
-- **Techrekpodden**, podcast, Stockholm, November 2026. Guest of Carl-Johan Hamilton from Ants. We talked about hiring AI-first project managers, smaller teams with broader engineers, the end of hourly billing and AI agents on company data. In English. Episode coming soon.
 - **[Etnology #6: Co AI ví? A kdo ji pustil?](https://www.etneteragroup.cz/en/events/etnology-6-un-prepared-ai)**, Prague, 14 October 2026. Host. A conference on data readiness and shadow AI, and why most AI projects never reach production. In Czech.
 - **[Marketing Meeting: Hravý marketing](https://www.tuesday.cz/akce/hravy-marketing-jak-na-mobilni-aplikace-a-gaming/)**, online, 24 September 2026. A talk on app ratings, reviews and App Store Optimization, streamed from Copenhagen. In Czech.
 - **[Building Modern Mobile Banking Apps](https://flow.etnetera.cz/events/webinar-building-modern-mobile-banking-apps)**, webinar, online, 29 April 2026. Host, with Pavel Stambrecht from Etnetera Flow and Boris Filcak from Wultra.

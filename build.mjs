@@ -14,6 +14,7 @@ import {
   NAV,
   AVATAR,
   AVATAR_PAGES,
+  PAGE_FIGURES,
   PERSON,
   loadPages,
   isIdea,
@@ -61,6 +62,7 @@ function jsonLd(p) {
   } else if (p.url === "/about/") {
     graph.push({ "@type": "ProfilePage", url: `${SITE}/about/`, mainEntity: { "@id": PERSON["@id"] }, dateModified: p.meta.updated });
   } else if (isArticle(p)) {
+    const figureImage = PAGE_FIGURES[p.url]?.fallback;
     graph.push({
       "@type": "Article",
       headline: p.meta.title,
@@ -69,6 +71,7 @@ function jsonLd(p) {
       dateModified: p.meta.updated || p.meta.date,
       inLanguage: "en",
       url: `${SITE}${p.url}`,
+      ...(figureImage ? { image: `${SITE}${figureImage}` } : {}),
       author: { "@id": PERSON["@id"] },
     });
   } else {
@@ -114,6 +117,20 @@ function html(p) {
     mainHtml = h1Match
       ? `<div class="profile-head">\n${avatarHtml}\n<div>${dateLine}${h1Match[1]}</div>\n</div>\n${bodyHtml.slice(h1Match[0].length)}`
       : `${dateLine}\n${avatarHtml}\n${bodyHtml}`;
+  }
+  const figure = PAGE_FIGURES[p.url];
+  if (figure) {
+    const formatSrcset = (entries) => entries.map(([src, w]) => `${src} ${w}w`).join(", ");
+    const sizesAttr = figure.sizes ? ` sizes="${esc(figure.sizes)}"` : "";
+    const avifSource = figure.avif?.length
+      ? `<source type="image/avif" srcset="${formatSrcset(figure.avif)}"${sizesAttr}>`
+      : "";
+    const webpSource = figure.webp?.length
+      ? `<source type="image/webp" srcset="${formatSrcset(figure.webp)}"${sizesAttr}>`
+      : "";
+    const imgSrcset = figure.jpg?.length ? ` srcset="${formatSrcset(figure.jpg)}"${sizesAttr}` : "";
+    const figureHtml = `<figure class="lead-figure">\n<picture>${avifSource}${webpSource}<img src="${figure.fallback}"${imgSrcset} alt="${esc(figure.alt)}" width="${figure.width}" height="${figure.height}" fetchpriority="high"></picture>\n<figcaption>${esc(figure.caption)}</figcaption>\n</figure>`;
+    mainHtml = mainHtml.replace(/(<h1(?:\s[^>]*)?>[\s\S]*?<\/h1>)/i, `$1\n${figureHtml}`);
   }
   return `<!doctype html>
 <html lang="en">
@@ -205,7 +222,7 @@ ${core.map((p) => `- [${p.meta.title}](${SITE}${p.md}): ${p.meta.description}`).
 
 ${publishedIdeas.map((p) => `- [${p.meta.title}](${SITE}${p.md}): ${p.meta.description}`).join("\n") || "- (none yet)"}
 
-## Talks and hackathons
+## Talks, podcasts and hackathons
 
 ${publishedTalkNotes.map((p) => `- [${p.meta.title}](${SITE}${p.md}): ${p.meta.description}`).join("\n") || "- (none yet)"}
 

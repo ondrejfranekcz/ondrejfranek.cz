@@ -5,6 +5,7 @@ import {
   OUT,
   AVATAR,
   AVATAR_PAGES,
+  PAGE_FIGURES,
   PERSON,
   ALLOWED_META_KEYS,
   loadPages,
@@ -130,6 +131,14 @@ for (const codeFile of ["site.mjs", "build.mjs"]) {
 
 // 2. Built output checks in dist/
 const avatarFiles = Object.values(AVATAR).map((p) => p.replace(/^\/+/, ""));
+const figureEntries = Object.values(PAGE_FIGURES);
+const figurePaths = (fig) => [
+  ...(fig.avif ?? []).map(([p]) => p),
+  ...(fig.webp ?? []).map(([p]) => p),
+  ...(fig.jpg ?? []).map(([p]) => p),
+  ...(fig.fallback ? [fig.fallback] : []),
+];
+const figureFiles = [...new Set(figureEntries.flatMap(figurePaths))].map((p) => p.replace(/^\/+/, ""));
 const requiredDistFiles = [
   "sitemap.xml",
   "feed.xml",
@@ -139,6 +148,7 @@ const requiredDistFiles = [
   "CNAME",
   "og.png",
   ...avatarFiles,
+  ...figureFiles,
   "404.html",
 ];
 for (const rel of requiredDistFiles) {
@@ -156,37 +166,52 @@ if (existsSync(ogPath)) {
   }
 }
 
-const jpgPath = join(OUT, AVATAR.jpg.replace(/^\/+/, ""));
-if (existsSync(jpgPath)) {
-  const buf = readFileSync(jpgPath);
+const uniqueRel = (paths) => [...new Set(paths.filter(Boolean).map((p) => p.replace(/^\/+/, "")))];
+
+for (const rel of uniqueRel([
+  AVATAR.jpg,
+  ...figureEntries.flatMap((f) => [
+    ...(f.jpg ?? []).map(([p]) => p),
+    ...(f.fallback?.endsWith(".jpg") ? [f.fallback] : []),
+  ]),
+])) {
+  const full = join(OUT, rel);
+  if (!existsSync(full)) continue;
+  const buf = readFileSync(full);
   if (buf.length < 3 || buf[0] !== 0xff || buf[1] !== 0xd8 || buf[2] !== 0xff) {
-    addError(jpgPath, "invalid JPEG magic bytes");
+    addError(full, "invalid JPEG magic bytes");
   }
 }
 
-const webpPath = join(OUT, AVATAR.webp.replace(/^\/+/, ""));
-if (existsSync(webpPath)) {
-  const buf = readFileSync(webpPath);
+for (const rel of uniqueRel([
+  AVATAR.webp,
+  ...figureEntries.flatMap((f) => (f.webp ?? []).map(([p]) => p)),
+])) {
+  const full = join(OUT, rel);
+  if (!existsSync(full)) continue;
+  const buf = readFileSync(full);
   if (
     buf.length < 12 ||
     buf.subarray(0, 4).toString("ascii") !== "RIFF" ||
     buf.subarray(8, 12).toString("ascii") !== "WEBP"
   ) {
-    addError(webpPath, "invalid WebP magic bytes");
+    addError(full, "invalid WebP magic bytes");
   }
 }
 
-if (AVATAR.avif) {
-  const avifPath = join(OUT, AVATAR.avif.replace(/^\/+/, ""));
-  if (existsSync(avifPath)) {
-    const buf = readFileSync(avifPath);
-    if (
-      buf.length < 16 ||
-      buf.subarray(4, 8).toString("ascii") !== "ftyp" ||
-      !/avi[fs]/.test(buf.subarray(8, 32).toString("ascii"))
-    ) {
-      addError(avifPath, "invalid AVIF header");
-    }
+for (const rel of uniqueRel([
+  AVATAR.avif,
+  ...figureEntries.flatMap((f) => (f.avif ?? []).map(([p]) => p)),
+])) {
+  const full = join(OUT, rel);
+  if (!existsSync(full)) continue;
+  const buf = readFileSync(full);
+  if (
+    buf.length < 16 ||
+    buf.subarray(4, 8).toString("ascii") !== "ftyp" ||
+    !/avi[fs]/.test(buf.subarray(8, 32).toString("ascii"))
+  ) {
+    addError(full, "invalid AVIF header");
   }
 }
 
@@ -287,12 +312,42 @@ for (const p of publishedPages) {
   } else if (hasAvatar) {
     addError(htmlFile, "unexpected portrait image outside AVATAR_PAGES");
   }
+  const fig = PAGE_FIGURES[p.url];
+  const hasLeadFigure = htmlSrc.includes('class="lead-figure"');
+  if (fig) {
+    if (!hasLeadFigure) {
+      addError(htmlFile, 'expected lead figure with class="lead-figure"');
+    }
+    if (!htmlSrc.includes(`src="${fig.fallback}"`)) {
+      addError(htmlFile, `missing lead figure fallback src="${fig.fallback}"`);
+    }
+  } else if (hasLeadFigure) {
+    addError(htmlFile, "unexpected lead figure outside PAGE_FIGURES");
+  }
 }
 
 for (const textRel of ["index.md", "llms-full.txt"]) {
   const full = join(OUT, textRel);
   if (existsSync(full) && readFileSync(full, "utf8").includes("ondrej-franek.")) {
     addError(full, "Markdown/text output must not embed portrait asset");
+  }
+}
+
+const llmsFullPath = join(OUT, "llms-full.txt");
+const llmsFullText = existsSync(llmsFullPath) ? readFileSync(llmsFullPath, "utf8") : "";
+for (const [url, fig] of Object.entries(PAGE_FIGURES)) {
+  const page = publishedPages.find((p) => p.url === url);
+  if (!page) continue;
+  const assetNames = uniqueRel(figurePaths(fig));
+  const twinPath = join(OUT, page.md);
+  const twinText = !page.meta.noindex && existsSync(twinPath) ? readFileSync(twinPath, "utf8") : "";
+  for (const name of assetNames) {
+    if (twinText.includes(name)) {
+      addError(twinPath, `Markdown twin must not embed figure asset ${name}`);
+    }
+    if (llmsFullText.includes(name)) {
+      addError(llmsFullPath, `llms-full.txt must not embed figure asset ${name}`);
+    }
   }
 }
 

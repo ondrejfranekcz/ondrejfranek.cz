@@ -79,5 +79,20 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
   .avatar { width: 68px; height: 68px; }
 }
 
+.lead-figure { margin: 1.25rem 0 1.5rem; }
+.lead-figure picture { display: block; line-height: 0; }
+.lead-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+}
+.lead-figure figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 footer { border-top: 1px solid var(--rule); padding-top: 1rem; padding-bottom: 2rem; color: var(--muted); font-size: 0.85rem; }
 footer a { color: var(--muted); }

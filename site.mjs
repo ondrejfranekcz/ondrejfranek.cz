@@ -21,6 +21,29 @@ export const AVATAR = {
 };
 export const AVATAR_PAGES = new Set(["/", "/hi/"]);
 
+export const PAGE_FIGURES = {
+  "/talks/techrekpodden-331/": {
+    avif: [
+      ["/techrekpodden-331-640.avif", 640],
+      ["/techrekpodden-331-1280.avif", 1280],
+    ],
+    webp: [
+      ["/techrekpodden-331-640.webp", 640],
+      ["/techrekpodden-331-1280.webp", 1280],
+    ],
+    jpg: [
+      ["/techrekpodden-331-640.jpg", 640],
+      ["/techrekpodden-331-1280.jpg", 1280],
+    ],
+    fallback: "/techrekpodden-331-1280.jpg",
+    sizes: "(max-width: 40rem) calc(100vw - 32px), 608px",
+    width: 1280,
+    height: 720,
+    alt: "Ondřej Franek and Carl-Johan Hamilton standing side by side in the Ants office in Stockholm",
+    caption: "With Carl-Johan Hamilton in Stockholm after recording. Photo: Ants Tech Recruiters.",
+  },
+};
+
 export const ALLOWED_META_KEYS = new Set([
   "title",
   "description",
