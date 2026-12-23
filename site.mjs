@@ -21,6 +21,12 @@ export const AVATAR = {
 };
 export const AVATAR_PAGES = new Set(["/", "/hi/"]);
 
+export const REDIRECTS = {
+  "/ideas/ai-for-software-clients-2026/": "/talks/ai-for-software-clients-2026/",
+  "/ideas/race2code-2023/": "/talks/race2code-2023/",
+  "/ideas/synergy-hackathon-dgtl-2026/": "/talks/synergy-hackathon-dgtl-2026/",
+};
+
 export const PAGE_FIGURES = {
   "/talks/techrekpodden-331/": {
     avif: [

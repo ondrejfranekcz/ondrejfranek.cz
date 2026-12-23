@@ -14,6 +14,7 @@ import {
   NAV,
   AVATAR,
   AVATAR_PAGES,
+  REDIRECTS,
   PAGE_FIGURES,
   PERSON,
   loadPages,
@@ -103,9 +104,9 @@ function html(p) {
       ].filter(Boolean).join("\n")
     : "";
   const footerLinks = [
-    !p.meta.noindex && `<a href="${p.md}">This page as Markdown</a>`,
+    !p.meta.noindex && `<a href="${p.md}" rel="nofollow">This page as Markdown</a>`,
     `<a href="/feed.xml">Feed</a>`,
-    `<a href="/llms.txt">llms.txt</a>`,
+    `<a href="/llms.txt" rel="nofollow">llms.txt</a>`,
     `<a href="${LINKEDIN}">LinkedIn</a>`,
     `<a href="/legal/">Legal</a>`,
   ].filter(Boolean).join(" · ");
@@ -169,6 +170,26 @@ ${mainHtml}
 `;
 }
 
+function redirectHtml(to) {
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moved · ${esc(NAME)}</title>
+<link rel="canonical" href="${SITE}${to}">
+<meta http-equiv="refresh" content="0; url=${esc(to)}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script>location.replace(${JSON.stringify(to)} + location.search + location.hash);</script>
+</head>
+<body>
+<main><p>This page has moved to <a href="${esc(to)}">${esc(to)}</a>.</p></main>
+</body>
+</html>
+`;
+}
+
 function markdown(p) {
   const head = [`Source: ${SITE}${p.url}`, p.meta.date && `Published: ${p.meta.date}`, p.meta.updated && `Updated: ${p.meta.updated}`]
     .filter(Boolean)
@@ -191,6 +212,15 @@ const write = (path, data) => {
 for (const p of pages) {
   write(join(p.url, "index.html"), html(p));
   if (!p.meta.noindex) write(p.md, markdown(p));
+}
+
+const pageUrls = new Set(pages.map((p) => p.url));
+for (const [from, to] of Object.entries(REDIRECTS)) {
+  if (pageUrls.has(from)) {
+    console.error(`Redirect source ${from} collides with an existing page`);
+    process.exit(1);
+  }
+  write(join(from, "index.html"), redirectHtml(to));
 }
 
 const notFound = { url: "/404/", md: "/index.md", meta: { title: "Not found", description: "This page doesn't exist.", noindex: true }, body: "# Not found\n\nThis page doesn't exist. Try the [home page](/)." };

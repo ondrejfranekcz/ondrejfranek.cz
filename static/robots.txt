@@ -3,6 +3,17 @@ User-agent: *
 Content-Signal: ai-train=yes, search=yes, ai-input=yes
 Allow: /
 
+# Search engines index the HTML pages; Markdown twins and llms*.txt are for AI agents.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: SeznamBot
+User-agent: DuckDuckBot
+User-agent: Applebot
+Disallow: /*.md$
+Disallow: /llms.txt
+Disallow: /llms-full.txt
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 

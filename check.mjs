@@ -5,6 +5,7 @@ import {
   OUT,
   AVATAR,
   AVATAR_PAGES,
+  REDIRECTS,
   PAGE_FIGURES,
   PERSON,
   ALLOWED_META_KEYS,
@@ -271,6 +272,12 @@ for (const p of publicPages) {
   if (htmlSrc.includes("http://localhost")) {
     addError(htmlFile, "contains http://localhost");
   }
+  if (!htmlSrc.includes(`<a href="${p.md}" rel="nofollow">`)) {
+    addError(htmlFile, `missing rel="nofollow" on Markdown twin link ${p.md}`);
+  }
+  if (!htmlSrc.includes('<a href="/llms.txt" rel="nofollow">')) {
+    addError(htmlFile, 'missing rel="nofollow" on /llms.txt link');
+  }
   if (!htmlSrc.includes(`<meta property="og:image" content="${SITE}/og.png">`)) {
     addError(htmlFile, "missing og:image meta tag");
   }
@@ -290,6 +297,97 @@ for (const p of publicPages) {
     } catch (err) {
       addError(htmlFile, `invalid JSON-LD: ${err.message}`);
     }
+  }
+}
+
+const publicUrlSet = new Set(publicPages.map((p) => p.url));
+for (const [from, to] of Object.entries(REDIRECTS)) {
+  if (!from.startsWith("/") || !from.endsWith("/")) {
+    addError("site.mjs", `redirect source must start and end with '/': ${from}`);
+    continue;
+  }
+  if (!to.startsWith("/") || !to.endsWith("/")) {
+    addError("site.mjs", `redirect target must start and end with '/': ${to}`);
+  }
+  if (from === to) {
+    addError("site.mjs", `redirect source equals target: ${from}`);
+  }
+  if (seenUrls.has(from)) {
+    addError("site.mjs", `redirect source ${from} collides with ${seenUrls.get(from)}`);
+  }
+  if (!publicUrlSet.has(to)) {
+    addError("site.mjs", `redirect target ${to} is not a public page`);
+  }
+  const stubFile = join(OUT, from, "index.html");
+  if (!existsSync(stubFile)) {
+    addError(stubFile, `missing redirect stub for ${from} -> ${to}`);
+  } else {
+    const stubHtml = readFileSync(stubFile, "utf8");
+    const expectedRefresh = `<meta http-equiv="refresh" content="0; url=${to}">`;
+    if (!stubHtml.includes(expectedRefresh)) {
+      addError(stubFile, `missing meta refresh ${expectedRefresh}`);
+    }
+    const expectedCanonical = `<link rel="canonical" href="${SITE}${to}">`;
+    if (!stubHtml.includes(expectedCanonical)) {
+      addError(stubFile, `missing canonical link ${expectedCanonical}`);
+    }
+    if (/noindex/i.test(stubHtml)) {
+      addError(stubFile, "redirect stub must not contain noindex");
+    }
+  }
+  const twinFile = join(OUT, `${from.slice(0, -1)}.md`);
+  if (existsSync(twinFile)) {
+    addError(twinFile, `redirect source ${from} must not emit a Markdown twin`);
+  }
+  for (const indexFile of ["sitemap.xml", "feed.xml", "llms.txt"]) {
+    const full = join(OUT, indexFile);
+    if (!existsSync(full)) continue;
+    if (readFileSync(full, "utf8").includes(`${SITE}${from}`)) {
+      addError(full, `leaks redirect URL ${from}`);
+    }
+  }
+}
+
+const robotsPath = join(OUT, "robots.txt");
+if (existsSync(robotsPath)) {
+  const robotsText = readFileSync(robotsPath, "utf8");
+  const stanzas = robotsText
+    .split(/\r?\n\s*\r?\n/)
+    .map((block) =>
+      block
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter((line) => line && !line.startsWith("#"))
+    )
+    .filter((lines) => lines.length);
+  const stanzaFor = (ua) =>
+    stanzas.find((lines) => lines.some((l) => l.toLowerCase() === `user-agent: ${ua.toLowerCase()}`));
+
+  const googlebotStanza = stanzaFor("Googlebot");
+  if (!googlebotStanza) {
+    addError(robotsPath, "missing User-agent: Googlebot stanza");
+  } else {
+    for (const rule of ["Disallow: /*.md$", "Disallow: /llms.txt", "Disallow: /llms-full.txt"]) {
+      if (!googlebotStanza.includes(rule)) {
+        addError(robotsPath, `Googlebot stanza missing \`${rule}\``);
+      }
+    }
+  }
+  for (const ua of ["*", "Google-Extended"]) {
+    const stanza = stanzaFor(ua);
+    if (!stanza) {
+      addError(robotsPath, `missing User-agent: ${ua} stanza`);
+      continue;
+    }
+    if (!stanza.includes("Allow: /")) {
+      addError(robotsPath, `User-agent: ${ua} stanza missing \`Allow: /\``);
+    }
+    if (stanza.includes("Disallow: /*.md$")) {
+      addError(robotsPath, `User-agent: ${ua} stanza must not disallow /*.md$`);
+    }
+  }
+  if (!stanzas.some((lines) => lines.includes(`Sitemap: ${SITE}/sitemap.xml`))) {
+    addError(robotsPath, `missing Sitemap: ${SITE}/sitemap.xml`);
   }
 }
 
