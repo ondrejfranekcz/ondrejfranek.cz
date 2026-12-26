@@ -4,6 +4,7 @@ import { join, relative } from "node:path";
 export const SITE = "https://ondrejfranek.cz";
 export const NAME = "Ondřej Franek";
 export const LINKEDIN = "https://www.linkedin.com/in/ofranek/";
+export const NOWNOWNOW = "https://nownownow.com/p/py5R";
 export const OUT = "dist";
 
 export const NAV = [
@@ -80,7 +81,7 @@ export const PERSON = {
     "B2B partnerships",
     "Agile contracts",
   ],
-  sameAs: [LINKEDIN],
+  sameAs: [LINKEDIN, NOWNOWNOW],
 };
 
 export function walk(dir) {

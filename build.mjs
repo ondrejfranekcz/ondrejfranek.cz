@@ -10,6 +10,7 @@ import {
   SITE,
   NAME,
   LINKEDIN,
+  NOWNOWNOW,
   OUT,
   NAV,
   AVATAR,
@@ -259,6 +260,7 @@ ${publishedTalkNotes.map((p) => `- [${p.meta.title}](${SITE}${p.md}): ${p.meta.d
 ## Elsewhere
 
 - [LinkedIn](${LINKEDIN})
+- [NowNowNow](${NOWNOWNOW})
 `;
 write("llms.txt", llms);
 

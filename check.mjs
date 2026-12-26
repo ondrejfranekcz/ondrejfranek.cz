@@ -293,6 +293,11 @@ for (const p of publicPages) {
         if (!person || person.image !== PERSON.image) {
           addError(htmlFile, `JSON-LD Person missing expected image ${PERSON.image}`);
         }
+        for (const sameAsUrl of PERSON.sameAs) {
+          if (!Array.isArray(person?.sameAs) || !person.sameAs.includes(sameAsUrl)) {
+            addError(htmlFile, `JSON-LD Person missing expected sameAs ${sameAsUrl}`);
+          }
+        }
       }
     } catch (err) {
       addError(htmlFile, `invalid JSON-LD: ${err.message}`);

@@ -5,7 +5,7 @@ updated: 2026-12-16
 ---
 # Now
 
-What I'm focused on in December 2026. This is a [now page](https://nownownow.com/about), and I update it every month or two.
+What I'm focused on in December 2026. This is a [now page](https://nownownow.com/about), and I update it every month or two. My profile is also on [NowNowNow](https://nownownow.com/p/py5R).
 
 ## Work
 
